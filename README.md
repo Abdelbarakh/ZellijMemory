@@ -1,2 +1,139 @@
+<div align="center">
+
+<img src="assets/logo.png" height="120" alt="ZellijMemory pixel-art archive chip">
+
 # ZellijMemory
-An explainable memory and retrieval playground for AI agents.
+
+**An explainable memory workbench for AI agents**
+
+[![Tests](../../actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
+![SQLite](https://img.shields.io/badge/SQLite-session%20local-003B57)
+![License MIT](https://img.shields.io/badge/License-MIT-brightgreen)
+
+</div>
+
+ZellijMemory is an open-source research prototype for inspecting how agent memories are stored, recalled, and ranked. Add typed memories, explore a bounded session collection, and compare TF-IDF cosine similarity with recency and hybrid retrieval. Inspect the contributing terms and scores without paying for an LLM or an external model API.
+
+## Features
+
+- Create, browse, filter and delete typed facts, tasks, preferences, decisions and notes.
+- Genuine TF-IDF cosine ranking implemented in Python, recency half-life and adjustable hybrid weighting.
+- Explainable retrieval scores, contributing terms and measured local search latency.
+- SQLite session isolation, explicit deletion and a maximum of 500 memories.
+- Synthetic example collection, responsive original pixel-art themed dashboard, native light/dark/system appearance.
+- Streamlit AppTest and core regression tests, CI and browser screenshots workflow.
+
+## Interface
+
+The same original retro interface supports both native themes.
+
+| Light | Dark |
+| --- | --- |
+| ![Light theme desktop](assets/dashboard-light.png) | ![Dark theme desktop](assets/dashboard-dark.png) |
+
+**Mobile:** [Light](assets/mobile-light.png) · [Dark](assets/mobile-dark.png) · [Recall and scores](assets/mobile-results-light.png).
+
+These previews are captures of the working application with synthetic memories, not design mockups.
+
+## Quick start
+
+Python 3.12 is recommended.
+
+```bash
+python -m venv .venv
+# macOS/Linux:
+source .venv/bin/activate
+# Windows PowerShell, instead:
+# .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the URL printed by Streamlit, or deploy this repository to Streamlit Community Cloud using `app.py` as the entry point.
+
+Select **Load demo memories**, type **inspection** into Recall, and click **Retrieve memories**. Try changing the ranking model or hybrid weight. Select System, Light or Dark via the Streamlit menu. The application stores text in the running session and does not send records to an LLM API; on a remotely hosted deployment, the host still processes memory text, so never submit private data.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI[Streamlit memory desk] --> S[MemoryService]
+    S --> V[Validate title content and category]
+    V --> DB[(Session SQLite)]
+    UI --> Q[Query and controls]
+    Q --> S
+    S --> DB
+    DB --> R[TF-IDF and recency ranker]
+    R --> X[Explain weights and matched terms]
+    X --> UI
+```
+
+| Layer | Responsibility |
+|---|---|
+| UI | User input, session state, and accessible presentation |
+| Application | Input validation, filtering, coordination and synthetic examples |
+| Domain | Immutable memory and match dataclasses |
+| Storage | Parameterized SQLite transactions, capacity limits |
+| Retrieval | Bounded corpus TF-IDF cosine and recency scoring |
+
+## Repository structure
+
+```text
+ZellijMemory/
+├── app.py
+├── assets/
+│   └── logo.png
+├── docs/
+│   └── ARCHITECTURE.md
+├── src/
+│   ├── models.py
+│   ├── ranking.py
+│   ├── repository.py
+│   └── service.py
+├── tests/
+├── scripts/capture_demo.py
+├── .streamlit/config.toml
+├── .github/workflows/
+├── requirements.txt
+├── requirements-dev.txt
+├── SECURITY.md
+└── LICENSE
+```
+
+## Retrieval model
+
+TF-IDF uses sublinear term frequency and smoothed inverse document frequency for the selected category. Each document is L2-normalized; cosine similarity measures matching term weights. Recency decays with a 30-day half-life. Hybrid combines the two:
+
+`hybrid = text_weight × similarity + (1 − text_weight) × recency`
+
+A zero-overlap candidate is excluded from TF-IDF and Hybrid modes rather than presenting freshness as relevance. Recency mode disregards the query entirely. Scores are heuristic ranking values, not probabilities. This small, in-memory corpus is recomputed per query; there is no neural embedding model or generative AI.
+
+## Use cases
+
+- Inspect memory retrieval for a simulated research assistant.
+- Compare recent notes against older but textually relevant decisions.
+- Learn how sparse vector retrieval works before integrating a complete agent.
+- Prototype explainable user-memory controls, retention and deletion.
+
+## Verification
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m ruff check .
+python -m playwright install chromium
+python scripts/capture_demo.py
+```
+
+The test suite includes input bounds, Unicode tokenization, literal SQL payloads, session isolation, search scoring, capacity and interactive UI flows. The MVP was verified locally using Python 3.12: 18 tests passed, Ruff reported no issues, and Chromium successfully retrieved a synthetic memory in both Light and Dark modes and captured desktop/mobile screenshots.
+
+## Limitations
+
+This prototype does not connect to any agent, real email, external vector databases or LLM APIs. It does not infer memories automatically, retain session data after disconnect/restart, provide account authentication, enforce server-wide usage quotas or provide encrypted production storage. The UI style is original retro pixel desktop-inspired artwork.
+
+See [Security](SECURITY.md) and [Architecture](docs/ARCHITECTURE.md).
+
+## License
+
+MIT.
