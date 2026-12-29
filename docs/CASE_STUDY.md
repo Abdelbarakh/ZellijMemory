@@ -81,3 +81,17 @@ Independent temporal recall and abstention benchmark, durable authenticated stor
 ![Existing application capture from project repository; synthetic/demo data](../assets/dashboard-dark.png)
 
 Existing application capture from the repository. It may show the full local edition rather than the separate browser implementation; it is not production evidence.
+
+
+## Portfolio QA snapshot — 29 December 2026
+
+Reviewed commit [`d3ccc2c9766a`](https://github.com/Abdelbarakh/ZellijMemory/commit/d3ccc2c9766aea3e13e656cb1964f1954480c015). These are observed workflow outcomes for that commit, not a guarantee of current or production reliability.
+
+- [Engineering quality](https://github.com/Abdelbarakh/ZellijMemory/actions/runs/52546170040): **failure**.
+- [Tests](https://github.com/Abdelbarakh/ZellijMemory/actions/runs/52546169949): **success**.
+- [Publish project showcase](https://github.com/Abdelbarakh/ZellijMemory/actions/runs/52546169814): **success**.
+- [Browser smoke tests](https://github.com/Abdelbarakh/ZellijMemory/actions/runs/52546170054): **success**.
+
+The coverage/test jobs passed, but the dependency audit reported one known vulnerability in one package. The audit remains a failing gate; package identity and fixed version must be verified before remediation.
+
+[Portfolio case study](https://abdelbarakh.github.io/case-studies/zellijmemory/) · [Engineering checks](ENGINEERING.md) · [Current Actions](https://github.com/Abdelbarakh/ZellijMemory/actions)
