@@ -18,3 +18,7 @@ Remaining risks:
 - The ranker treats memory content as data and cannot detect all harmful or inaccurate statements; a future agent must not treat retrieved content as authority.
 
 Report suspected issues privately to the repository maintainer.
+
+## Known dependency advisory
+
+See [current CI status and upstream Pillow advisory](docs/ENGINEERING.md#current-ci-status) for the current review, evidence, and remediation plan. The dependency remains flagged while awaiting an upstream patched release.
