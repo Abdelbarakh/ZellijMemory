@@ -15,6 +15,10 @@
 
 ZellijMemory is an open-source research prototype for inspecting how agent memories are stored, recalled, and ranked. Add typed memories, explore a bounded session collection, and compare TF-IDF cosine similarity with recency and hybrid retrieval. Inspect the contributing terms and scores without paying for an LLM or an external model API.
 
+
+**Zellij Studio · [Project website](https://abdelbarakh.github.io/ZellijMemory/)** · [Share feedback](https://github.com/Abdelbarakh/ZellijMemory/issues)
+
+
 ## Features
 
 - Create, browse, filter and delete typed facts, tasks, preferences, decisions and notes.
@@ -137,3 +141,7 @@ See [Security](SECURITY.md) and [Architecture](docs/ARCHITECTURE.md).
 ## License
 
 MIT.
+
+## Website
+
+[Public project showcase](https://abdelbarakh.github.io/ZellijMemory/) presents actual screenshots and installation instructions. GitHub Pages serves static content only; run the Python application locally as documented above.
