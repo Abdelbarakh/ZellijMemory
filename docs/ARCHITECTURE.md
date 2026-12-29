@@ -28,3 +28,13 @@ Time cost is approximately linear in corpus tokens plus sorting by score; memory
 - Session loss: memories intentionally disappear. No arbitrary persistent data path.
 - Public host: anyone with access may run their own session; this is not authenticated production multi-tenancy.
 - UI reruns invalidate earlier search results on changes; scores reflect the query and collection at time of retrieval.
+
+## Data flow
+
+```mermaid
+flowchart LR
+  A[Typed memories] --> B[Validation service]
+  B --> C[Session SQLite]
+  C --> D[TF-IDF / recency / hybrid]
+  D --> E[Ranked explanations]
+```
