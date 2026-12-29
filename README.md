@@ -21,6 +21,8 @@
 **English** · [العربية](docs/README_ar.md) · [Deutsch](docs/README_de.md) · [Français](docs/README_fr.md) · [हिन्दी](docs/README_hi.md) · [Español](docs/README_es.md) · [Português (Brasil)](docs/README_pt-BR.md) · [简体中文](docs/README_zh-CN.md) · [日本語](docs/README_ja.md) · [한국어](docs/README_ko.md)
 <!-- /zellij-language-nav -->
 
+**Case study:** [Engineering case study](docs/CASE_STUDY.md) · [Portfolio overview](https://abdelbarakh.github.io/case-studies/zellijmemory/)
+
 ZellijMemory is an open-source research prototype for inspecting how agent memories are stored, recalled, and ranked. Add typed memories, explore a bounded session collection, and compare TF-IDF cosine similarity with recency and hybrid retrieval. Inspect the contributing terms and scores without paying for an LLM or an external model API.
 
 
