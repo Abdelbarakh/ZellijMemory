@@ -29,6 +29,10 @@ ZellijMemory is an open-source research prototype for inspecting how agent memor
 **Zellij Studio · [Project website](https://abdelbarakh.github.io/ZellijMemory/)** · [Share feedback](https://github.com/Abdelbarakh/ZellijMemory/issues)
 
 
+<!-- technical-navigation:start -->
+**Engineering & technical documentation:** [Engineering quality](docs/ENGINEERING.md) · [Architecture & data flow](docs/ARCHITECTURE.md) · [Inline workflow diagram](#architecture) · [Engineering case study](docs/CASE_STUDY.md) · [CI & build status](https://github.com/Abdelbarakh/ZellijMemory/actions) · [Tests & verification](#verification)
+<!-- technical-navigation:end -->
+
 <!-- platform-access:start -->
 ## Downloads & quick install
 
